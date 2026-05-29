@@ -1,0 +1,96 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-zammad"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "Zammad tickets subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-zammad"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "subject/create",
+  "subject/update",
+  "subject/status",
+  "zammad.ticket/list",
+  "zammad.ticket/get",
+  "zammad.ticket/schema",
+  "zammad.ticket/create",
+  "zammad.ticket/update",
+  "zammad.ticket/status",
+  "health/check",
+]
+subject_kinds = ["zammad.ticket"]
+
+[[env]]
+key = "ZAMMAD_BASE_URL"
+description = "Zammad instance URL or API v1 base URL, for example https://zammad.example.com."
+required = true
+
+[[env]]
+key = "ZAMMAD_TOKEN"
+description = "Zammad HTTP token. ZAMMAD_AUTH_TOKEN is accepted as an alias."
+required = true
+sensitive = true
+
+[[env]]
+key = "ZAMMAD_DEFAULT_GROUP"
+description = "Default Zammad group name or id used for create calls."
+required = true
+
+[[env]]
+key = "ZAMMAD_DEFAULT_CUSTOMER"
+description = "Default Zammad customer email, id, or guess:email value used for create calls."
+required = true
+
+[[env]]
+key = "ZAMMAD_QUERY"
+description = "Optional local text query applied to list calls."
+required = false
+
+[[env]]
+key = "ZAMMAD_READY_STATE"
+description = "Native Zammad state for Animus ready."
+required = false
+
+[[env]]
+key = "ZAMMAD_IN_PROGRESS_STATE"
+description = "Native Zammad state for Animus in-progress."
+required = false
+
+[[env]]
+key = "ZAMMAD_BLOCKED_STATE"
+description = "Native Zammad state for Animus blocked."
+required = false
+
+[[env]]
+key = "ZAMMAD_DONE_STATE"
+description = "Native Zammad state for Animus done."
+required = false
+
+[[env]]
+key = "ZAMMAD_CANCELLED_STATE"
+description = "Native Zammad state for Animus cancelled."
+required = false
+
+[[env]]
+key = "ZAMMAD_HIGH_PRIORITY"
+description = "Native Zammad priority for high Animus priority."
+required = false
+
+[[env]]
+key = "ZAMMAD_MEDIUM_PRIORITY"
+description = "Native Zammad priority for medium Animus priority."
+required = false
+
+[[env]]
+key = "ZAMMAD_LOW_PRIORITY"
+description = "Native Zammad priority for low Animus priority."
+required = false
